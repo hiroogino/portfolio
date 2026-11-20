@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Noto_Sans_JP } from "next/font/google";
+import Header from "@/components/layout/Header";
+import Footer from "@/components/layout/Footer";
 import "./globals.css";
 
 const notoSansJP = Noto_Sans_JP({
@@ -17,7 +19,11 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="ja" className={notoSansJP.variable}>
-      <body>{children}</body>
+      <body>
+        <Header />
+        <main className="container mainContent">{children}</main>
+        <Footer />
+      </body>
     </html>
   );
 }
